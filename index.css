@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+@layer base {
+  :root, html.dark, [data-theme="dark"] {
+    --background: #030712;
+    --foreground: #f8fafc;
+    --card: #0f172a;
+    --card-foreground: #f1f5f9;
+    --primary: #a855f7;
+    --primary-foreground: #ffffff;
+    --secondary: #1e293b;
+    --secondary-foreground: #e2e8f0;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --accent: #6366f1;
+    --accent-foreground: #ffffff;
+    --border: rgba(255, 255, 255, 0.1);
+    --input: #0f172a;
+    --ring: #a855f7;
+    --destructive: #f43f5e;
+
+    /* Custom theme mappings */
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-hover: rgba(30, 41, 59, 0.85);
+    --glass-card-bg: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.7) 100%);
+    --header-bg: rgba(3, 7, 18, 0.85);
+    --tooltip-bg: #0f172a;
+    --tooltip-text: #f8fafc;
+    --modal-bg: rgba(15, 23, 42, 0.95);
+    --toast-bg: rgba(15, 23, 42, 0.9);
+    --toast-border: rgba(255, 255, 255, 0.12);
+    --shadow-color: rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;
+  }
+
+  html.light, [data-theme="light"] {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --primary: #9333ea;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #1e293b;
+    --muted: #e2e8f0;
+    --muted-foreground: #64748b;
+    --accent: #4f46e5;
+    --accent-foreground: #ffffff;
+    --border: #cbd5e1;
+    --input: #ffffff;
+    --ring: #9333ea;
+    --destructive: #e11d48;
+
+    /* Custom theme mappings for light mode */
+    --glass-bg: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(203, 213, 225, 0.8);
+    --glass-hover: rgba(241, 245, 249, 0.95);
+    --glass-card-bg: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    --header-bg: rgba(255, 255, 255, 0.9);
+    --tooltip-bg: #1e293b;
+    --tooltip-text: #ffffff;
+    --modal-bg: rgba(255, 255, 255, 0.98);
+    --toast-bg: rgba(255, 255, 255, 0.95);
+    --toast-border: rgba(203, 213, 225, 0.8);
+    --shadow-color: rgba(148, 163, 184, 0.25);
+
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+  }
+
+  /* Custom Selection */
+  ::selection {
+    background-color: rgba(168, 85, 247, 0.35);
+    color: #ffffff;
+  }
+
+  /* Focus rings for keyboard accessibility */
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring), 0 0 0 4px var(--background);
+    border-radius: 0.5rem;
+  }
+}
+
+/* Transitions for smooth theme switching */
+header, footer, nav, aside, main, section, article, button, input, select, textarea, .glass-panel, .glass-card, .glass-panel-interactive {
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
+}
+
+/* Glassmorphism & Neon Glow Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--shadow-color);
+  color: var(--foreground);
+}
+
+.glass-panel-interactive {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--shadow-color);
+  color: var(--foreground);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-interactive:hover {
+  background: var(--glass-hover);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 0 25px -5px rgba(139, 92, 246, 0.25), 0 10px 30px -10px var(--shadow-color);
+  transform: translateY(-2px);
+}
+
+.glass-card {
+  background: var(--glass-card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 20px 0 var(--shadow-color);
+  color: var(--foreground);
+}
+
+.glow-purple-blue {
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #3b82f6 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--foreground) 0%, var(--muted-foreground) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #c084fc 0%, #a855f7 50%, #7e22ce 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.neon-border-purple {
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+}
+
+.neon-border-indigo {
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+}
+
+/* Light Theme Overrides for crisp legibility */
+html.light,
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+html.light .text-gradient-purple,
+[data-theme="light"] .text-gradient-purple {
+  background: linear-gradient(135deg, #581c87 0%, #7e22ce 50%, #9333ea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.light .text-gradient-cyan,
+[data-theme="light"] .text-gradient-cyan {
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 50%, #4338ca 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.light .from-white,
+[data-theme="light"] .from-white {
+  --tw-gradient-from: #0f172a !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(15, 23, 42, 0)) !important;
+}
+
+html.light .via-purple-200,
+[data-theme="light"] .via-purple-200 {
+  --tw-gradient-via: #6b21a8 !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to, rgba(107, 33, 168, 0)) !important;
+}
+
+html.light .to-indigo-400,
+[data-theme="light"] .to-indigo-400 {
+  --tw-gradient-to: #3730a3 !important;
+}
+
+html.light .bg-slate-950,
+html.light .bg-slate-950\/95,
+html.light .bg-slate-950\/90,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/70,
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/50,
+html.light .bg-slate-950\/40,
+[data-theme="light"] .bg-slate-950 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-slate-900,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+[data-theme="light"] .bg-slate-900 {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-slate-800,
+html.light .bg-slate-800\/80,
+[data-theme="light"] .bg-slate-800 {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .border-white\/10,
+html.light .border-white\/5,
+html.light .border-white\/20,
+html.light .border-white\/15,
+[data-theme="light"] .border-white\/10 {
+  border-color: #cbd5e1 !important;
+}
+
+html.light .text-white,
+html.light .text-slate-100,
+[data-theme="light"] .text-white,
+[data-theme="light"] .text-slate-100 {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-200,
+[data-theme="light"] .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html.light .text-slate-300,
+[data-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400,
+[data-theme="light"] .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .text-slate-500,
+[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+html.light .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+
+html.light .hover\:bg-white\/5:hover,
+html.light .hover\:bg-white\/10:hover {
+  background-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+html.light .hover\:bg-slate-800:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .hover\:bg-slate-900:hover {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .placeholder-slate-500::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Badges and tags in light mode */
+html.light .bg-purple-950,
+html.light .bg-purple-950\/80,
+html.light .bg-purple-950\/60,
+html.light .bg-purple-950\/40,
+[data-theme="light"] .bg-purple-950 {
+  background-color: #f3e8ff !important;
+  color: #6b21a8 !important;
+}
+
+html.light .bg-indigo-950,
+html.light .bg-indigo-950\/80,
+html.light .bg-indigo-950\/60,
+html.light .bg-indigo-950\/40,
+[data-theme="light"] .bg-indigo-950 {
+  background-color: #e0e7ff !important;
+  color: #3730a3 !important;
+}
+
+html.light .bg-cyan-950,
+html.light .bg-cyan-950\/80,
+html.light .bg-cyan-950\/60,
+html.light .bg-cyan-950\/40,
+[data-theme="light"] .bg-cyan-950 {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+}
+
+html.light .bg-rose-950,
+html.light .bg-rose-950\/80,
+html.light .bg-rose-950\/60,
+html.light .bg-rose-950\/40,
+[data-theme="light"] .bg-rose-950 {
+  background-color: #ffe4e6 !important;
+  color: #be123c !important;
+}
+
+html.light .bg-emerald-950,
+html.light .bg-emerald-950\/80,
+html.light .bg-emerald-950\/60,
+html.light .bg-emerald-950\/40,
+[data-theme="light"] .bg-emerald-950 {
+  background-color: #d1fae5 !important;
+  color: #047857 !important;
+}
+
+html.light .text-purple-300,
+[data-theme="light"] .text-purple-300 {
+  color: #7e22ce !important;
+}
+
+html.light .text-purple-400,
+[data-theme="light"] .text-purple-400 {
+  color: #9333ea !important;
+}
+
+html.light .text-cyan-300,
+html.light .text-cyan-400,
+[data-theme="light"] .text-cyan-300,
+[data-theme="light"] .text-cyan-400 {
+  color: #0284c7 !important;
+}
+
+html.light .text-emerald-400,
+[data-theme="light"] .text-emerald-400 {
+  color: #059669 !important;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Hide default cursor on desktop when custom cursor active */
+@media (pointer: fine) {
+  .custom-cursor-active, .custom-cursor-active * {
+    cursor: none !important;
+  }
+}
